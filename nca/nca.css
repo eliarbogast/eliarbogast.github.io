@@ -1,0 +1,52 @@
+/* NCA explainer: blank starting stylesheet.
+   Tokens match the main site (assets/css/main.css) so colours stay consistent. */
+
+@font-face {
+	font-family: 'Space Grotesk';
+	src: url("../assets/webfonts/space-grotesk-latin-var.woff2") format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url("../assets/webfonts/jetbrains-mono-latin-400.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+}
+
+:root {
+	--bg: #0b0b09;
+	--panel: #080a08;
+	--ink: #f2efe6;
+	--text: #d6d2c4;
+	--muted: #9f9c8c;
+	--ember: #c96a4e;
+	--ember-bright: #dc8a6c;
+	--teal: #86ad9a;
+	--font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-sans);
+	line-height: 1.6;
+}
+
+h1, h2, h3 { color: var(--ink); line-height: 1.2; }
+
+a { color: var(--ember-bright); }
+
+main {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+}
+
+.site-header { padding: 1rem; font-family: var(--font-mono); font-size: 0.85rem; }
+.site-footer { padding: 2rem 1rem; }
