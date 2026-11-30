@@ -1,0 +1,10 @@
+[package]
+name = "gol"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]   # cdylib for wasm, rlib so examples/tests can `use gol::Grid`
+
+[dependencies]
+wasm-bindgen = "0.2"

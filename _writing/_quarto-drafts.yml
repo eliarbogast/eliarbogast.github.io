@@ -1,0 +1,5 @@
+# Profile for checking drafts as they will look live: `python _tools/build.py drafts`.
+# Renders everything, drafts included, into ../writing-drafts (gitignored), so it never touches the published ../writing.
+project:
+  output-dir: ../writing-drafts
+draft-mode: visible

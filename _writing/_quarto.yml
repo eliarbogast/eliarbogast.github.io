@@ -1,0 +1,51 @@
+# Quarto project for eliarbogast.com/writing
+# Source lives in _writing/ (the leading underscore keeps GitHub Pages' Jekyll from touching it).
+# `quarto render` writes static HTML to ../writing/, which the plain-HTML site serves as-is.
+project:
+  type: website
+  output-dir: ../writing
+  execute-dir: project        # code cells run from this folder, so `_tools` imports work from any post
+  resources:
+    - components/             # shared web components (and the compiled WASM in components/wasm/)
+    - fonts/
+
+website:
+  title: "Eli Arbogast"
+  site-url: https://eliarbogast.com/writing
+  favicon: favicon.svg
+  navbar:
+    title: "Eli Arbogast"
+    background: "#0b0b09"
+    left:
+      - href: https://eliarbogast.com
+        text: Home
+      - href: index.qmd
+        text: Writing
+  page-footer:
+    center: "© Eli Arbogast · [eliarbogast.com](https://eliarbogast.com)"
+
+bibliography: refs.bib
+
+format:
+  html:
+    theme: theme.scss          # dark, matches the main site (palette from assets/css/main.css)
+    css: writing.css           # @font-face + component styles
+    highlight-style: ayu-dark
+    toc: true
+    toc-title: "On this page"
+    reference-location: margin   # footnotes in the margin, Distill-style
+    citation-location: margin
+    code-fold: true
+    smooth-scroll: true
+    grid:
+      body-width: 780px
+      margin-width: 280px
+      sidebar-width: 220px
+    fig-responsive: true
+
+# Hide drafts when rendering (they still show in `quarto preview`).
+draft-mode: gone
+
+execute:
+  echo: false     # posts show results, not code, unless a cell says otherwise
+  freeze: auto    # only re-run a post's code when that post changes (commit _freeze/)

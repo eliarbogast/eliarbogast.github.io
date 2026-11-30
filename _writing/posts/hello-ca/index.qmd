@@ -1,0 +1,54 @@
+---
+title: "Starter: prose with live figures"
+description: "A test post showing every piece of the setup: margin notes, citations, a live WASM simulator and Python-exported playback."
+date: "2026-11-30"
+categories: [cellular automata, demo]
+draft: true
+resources:
+  - frames/
+---
+
+This post checks the setup. Delete it once the real explainer exists.
+
+## Prose with margin notes and citations
+
+Conway's Game of Life reached a wide audience through Martin Gardner's column [@gardner1970life].
+Continuous relatives like Lenia [@chan2019lenia] and learned rules [@mordvintsev2020growing] came much later.[^grid]
+
+[^grid]: Margin notes sit beside the text, as in Distill articles.
+
+## A live simulator
+
+This box runs your Rust/WASM crate. Click it to pause.
+
+```{=html}
+<gol-box pattern="glider"></gol-box>
+```
+
+## Precomputed playback
+
+This cell runs in Python when the post is rendered, and `freeze: auto` keeps it from re-running unless this file changes.
+The data below is placeholder motion. Swap in frames from your JAX code.
+
+```{python}
+import sys; sys.path.insert(0, ".")
+import numpy as np
+from _tools.frames import export_frames
+
+T, H, W = 40, 32, 32
+frames = np.zeros((T, H, W), dtype=np.float32)
+for t in range(T):
+    r, c = 4 + t // 2, 4 + t // 2                      # a blob drifting diagonally
+    yy, xx = np.ogrid[:H, :W]
+    frames[t] = np.exp(-((yy - r) ** 2 + (xx - c) ** 2) / 8.0)
+
+_ = export_frames(frames, "posts/hello-ca/frames/demo.json")   # "_ =" keeps the returned path out of the post
+```
+
+```{=html}
+<frame-player src="frames/demo.json" fps="12" loop></frame-player>
+```
+
+::: {.callout-note title="FIG: shift-sum (8 shifted copies stacking into a neighbor count)"}
+A figure still to build. Placeholders like this keep the writing moving.
+:::

@@ -1,0 +1,5 @@
+# Applies to every post in posts/.
+# Every post sits at posts/<slug>/, so this relative path works in preview and on the live site.
+include-in-header:
+  - text: |
+      <script type="module" src="../../components/index.js"></script>

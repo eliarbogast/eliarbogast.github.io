@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game of Life patterns</title>
+  <style>
+    :root { --alive: #222; --dead: #f4f1ea; --line: #ddd; }
+    body { font: 15px/1.4 system-ui, sans-serif; margin: 2rem; background: #fff; color: #222; }
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      align-items: start;
+      gap: 1.25rem;
+    }
+    figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: .75rem; }
+    canvas { display: block; width: 100%; image-rendering: pixelated; cursor: pointer;
+             outline: 1px solid var(--line); }
+    figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: .5rem; }
+    figcaption small { color: #777; }
+    button { font: inherit; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Conway's Game of Life: pattern gallery</h1>
+  <p>Each window is a crop of a larger grid, so the edges you see aren't walls. Click a window to pause it. <label>Speed <input id="speed" type="range" min="1" max="30" value="8"></label> steps/s</p>
+  <div id="gallery"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
