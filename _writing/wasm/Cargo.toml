@@ -1,0 +1,11 @@
+# Workspace for every Rust/WASM crate used by posts. Add a crate under crates/<name>/ and it is picked up
+# automatically by `python _tools/build.py wasm`; use it from a component in components/.
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[profile.release]
+opt-level = "s"     # small downloads matter more than peak speed for post embeds
+lto = true
+codegen-units = 1
+panic = "abort"

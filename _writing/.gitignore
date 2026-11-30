@@ -1,0 +1,8 @@
+/.quarto/
+/.jupyter_cache/
+__pycache__/
+wasm/target/
+# Keep _freeze/ committed (cached code results) and components/wasm/ committed (compiled WASM, so rendering
+# on another computer doesn't need a Rust toolchain).
+
+**/*.quarto_ipynb

@@ -1,0 +1,29 @@
+/* Fonts (self-hosted). STIX Two Text: SIL OFL, see fonts/STIX-LICENSE.txt. Space Grotesk + JetBrains Mono are the main site's fonts. */
+@font-face { font-family: 'STIX Two Text'; src: url("fonts/stix-two-text-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url("fonts/stix-two-text-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url("fonts/stix-two-text-latin-600-normal.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url("fonts/stix-two-text-latin-600-italic.woff2") format("woff2"); font-weight: 500 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url("fonts/space-grotesk-latin-var.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url("fonts/jetbrains-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* Figure components (components/*.js). One frame style for all of them. */
+gol-box, frame-player {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 440px;
+  border: 1px solid var(--fig-border);
+  border-radius: 8px;
+  background: var(--fig-bg);
+  padding: .75rem;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--bs-body-color);
+}
+gol-box canvas, frame-player canvas { display: block; width: 100%; image-rendering: pixelated; border-radius: 4px; }
+gol-box button, frame-player button {
+  font: inherit; color: inherit; background: transparent;
+  border: 1px solid var(--fig-border); border-radius: 4px; padding: .1rem .55rem; cursor: pointer;
+}
+gol-box button:hover, frame-player button:hover { border-color: var(--alive); color: var(--alive); }
+frame-player input[type=range] { accent-color: var(--alive); }
+.wasm-error { color: #d97a6a; font-size: 13px; }

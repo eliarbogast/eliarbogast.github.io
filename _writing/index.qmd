@@ -1,0 +1,13 @@
+---
+title: "Writing"
+description: "Essays and explainers, with figures you can play with."
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+  fields: [date, title, description, categories]
+page-layout: full
+title-block-banner: false
+toc: false
+---

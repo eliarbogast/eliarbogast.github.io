@@ -1,0 +1,12 @@
+{
+  "hash": "18963e4dfd98412bf1d0b658833d04d7",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Starter: prose with live figures\"\ndescription: \"A test post showing every piece of the setup: margin notes, citations, a live WASM simulator and Python-exported playback.\"\ndate: \"2026-11-30\"\ncategories: [cellular automata, demo]\ndraft: true\nresources:\n  - frames/\n---\n\nThis post checks the setup. Delete it once the real explainer exists.\n\n## Prose with margin notes and citations\n\nConway's Game of Life reached a wide audience through Martin Gardner's column [@gardner1970life].\nContinuous relatives like Lenia [@chan2019lenia] and learned rules [@mordvintsev2020growing] came much later.[^grid]\n\n[^grid]: Margin notes sit beside the text, as in Distill articles.\n\n## A live simulator\n\nThis box runs your Rust/WASM crate. Click it to pause.\n\n```{=html}\n<gol-box pattern=\"glider\"></gol-box>\n```\n\n## Precomputed playback\n\nThis cell runs in Python when the post is rendered, and `freeze: auto` keeps it from re-running unless this file changes.\nThe data below is placeholder motion. Swap in frames from your JAX code.\n\n\n\n```{=html}\n<frame-player src=\"frames/demo.json\" fps=\"12\" loop></frame-player>\n```\n\n::: {.callout-note title=\"FIG: shift-sum (8 shifted copies stacking into a neighbor count)\"}\nA figure still to build. Placeholders like this keep the writing moving.\n:::\n\n",
+    "supporting": [
+      "index_files/figure-html"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

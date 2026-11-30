@@ -1,0 +1,44 @@
+---
+title: "{{TITLE}}"
+description: "One-sentence summary for the listing page."
+date: "{{DATE}}"
+categories: []
+draft: true
+resources:
+  - frames/        # data files the figures load (from export_frames)
+---
+
+Opening paragraph.
+
+## First section
+
+Text. A margin note goes here.[^1] A citation goes here [@gardner1970life].
+
+[^1]: Footnotes show in the margin.
+
+::: {.callout-note title="FIG: describe the figure you still need to build"}
+Placeholder, so the missing figure doesn't block writing.
+:::
+
+## Figure snippets (copy, then delete this section)
+
+Live simulator (needs `components/pkg` built). Paste as a `{=html}` block:
+
+```html
+<gol-box pattern="glider"></gol-box>
+```
+
+Precomputed playback. Change `python` to `{python}` in the fence to make it run:
+
+```python
+import sys; sys.path.insert(0, ".")
+from _tools.frames import export_frames
+frames = ...  # (T, H, W) array from your JAX code
+_ = export_frames(frames, "posts/{{SLUG}}/frames/run.json")   # "_ =" keeps the returned path out of the post
+```
+
+Then show it with an `{=html}` block:
+
+```html
+<frame-player src="frames/run.json" fps="10" loop></frame-player>
+```
