@@ -1,30 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Game of Life patterns</title>
-  <style>
-    :root { --alive: #222; --dead: #f4f1ea; --line: #ddd; }
-    body { font: 15px/1.4 system-ui, sans-serif; margin: 2rem; background: #fff; color: #222; }
-    #gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      align-items: start;
-      gap: 1.25rem;
-    }
-    figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: .75rem; }
-    canvas { display: block; width: 100%; image-rendering: pixelated; cursor: pointer;
-             outline: 1px solid var(--line); }
-    figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: .5rem; }
-    figcaption small { color: #777; }
-    button { font: inherit; font-size: 12px; }
-  </style>
-</head>
-<body>
-  <h1>Conway's Game of Life: pattern gallery</h1>
-  <p>Each window is a crop of a larger grid, so the edges you see aren't walls. Click a window to pause it. <label>Speed <input id="speed" type="range" min="1" max="30" value="8"></label> steps/s</p>
-  <div id="gallery"></div>
-  <script type="module" src="./main.js"></script>
-</body>
-</html>
+<meta charset="utf-8">
+<title>Game of Life</title>
+<style>
+  body {
+    font: 14px/1.4 system-ui, times;
+    max-width: 960px;
+    margin: 2rem auto;          /* centers the page */
+    padding: 0 1rem;
+    color: #222;
+  }
+  h1 { text-align: center; font-weight: 600; }
+  #gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;        /* centers each box in its column */
+    justify-content: center;    /* the shorter LWSS box sits in the middle of its row */
+    gap: .5rem;
+  }
+  canvas { border: 1px solid #ddd; border-radius: 4px; cursor: pointer; }
+  figcaption { font-size: 13px; color: #666; }
+</style>
+<h1>Game of Life patterns</h1>
+<div id="gallery"></div>
+<script type="module" src="./main.js"></script>

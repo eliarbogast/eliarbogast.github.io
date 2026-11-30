@@ -1,11 +1,3 @@
-/**
- * @enum {0 | 1}
- */
-export const Cell = Object.freeze({
-    Dead: 0, "0": "Dead",
-    Alive: 1, "1": "Alive",
-});
-
 export class Grid {
     static __wrap(ptr) {
         const obj = Object.create(Grid.prototype);
@@ -30,21 +22,6 @@ export class Grid {
         const ret = wasm.grid_cells(this.__wbg_ptr);
         return ret >>> 0;
     }
-    clear() {
-        wasm.grid_clear(this.__wbg_ptr);
-    }
-    /**
-     * A grid sized for a catalogue pattern, with the pattern centered.
-     * Returns None (undefined in JS) for an unknown name.
-     * @param {string} name
-     * @returns {Grid | undefined}
-     */
-    static from_pattern(name) {
-        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.grid_from_pattern(ptr0, len0);
-        return ret === 0 ? undefined : Grid.__wrap(ret);
-    }
     /**
      * @returns {number}
      */
@@ -62,33 +39,19 @@ export class Grid {
         return Grid.__wrap(ret);
     }
     /**
-     * Stamp a plaintext pattern with its top-left corner at (top, left), visible coords.
-     * @param {string} art
+     * Place a named pattern. Returns false if the name is unknown.
+     * @param {string} name
      * @param {number} top
      * @param {number} left
+     * @returns {boolean}
      */
-    place(art, top, left) {
+    place_pattern(name, top, left) {
         const val2 = +top;
         const val3 = +left;
-        const ptr0 = passStringToWasm0(art, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        wasm.grid_place(this.__wbg_ptr, ptr0, len0, val2, val3);
-    }
-    /**
-     * Stamp a plaintext pattern in the middle of the grid.
-     * @param {string} art
-     */
-    place_centered(art) {
-        const ptr0 = passStringToWasm0(art, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        wasm.grid_place_centered(this.__wbg_ptr, ptr0, len0);
-    }
-    /**
-     * @returns {number}
-     */
-    population() {
-        const ret = wasm.grid_population(this.__wbg_ptr);
-        return ret >>> 0;
+        const ret = wasm.grid_place_pattern(this.__wbg_ptr, ptr0, len0, val2, val3);
+        return ret !== 0;
     }
     /**
      * @returns {string}
@@ -131,60 +94,11 @@ export class Grid {
     }
 }
 if (Symbol.dispose) Grid.prototype[Symbol.dispose] = Grid.prototype.free;
-
-/**
- * The plaintext drawing for a catalogue pattern, to pass to `Grid::place`.
- * @param {string} name
- * @returns {string | undefined}
- */
-export function pattern_art(name) {
-    const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-    const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.pattern_art(ptr0, len0);
-    let v2;
-    if (ret[0] !== 0) {
-        v2 = getStringFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-    }
-    return v2;
-}
-
-/**
- * @param {string} name
- * @returns {string | undefined}
- */
-export function pattern_kind(name) {
-    const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-    const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.pattern_kind(ptr0, len0);
-    let v2;
-    if (ret[0] !== 0) {
-        v2 = getStringFromWasm0(ret[0], ret[1]);
-        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-    }
-    return v2;
-}
-
-/**
- * Names of every catalogue pattern, for building the page.
- * @returns {string[]}
- */
-export function pattern_names() {
-    const ret = wasm.pattern_names();
-    var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
-    wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
-    return v1;
-}
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
         __wbg___wbindgen_throw_4c88d8bf264fd984: function(arg0, arg1) {
             throw new Error(getStringFromWasm0(arg0, arg1));
-        },
-        __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Ref(String) -> Externref`.
-            const ret = getStringFromWasm0(arg0, arg1);
-            return ret;
         },
         __wbindgen_init_externref_table: function() {
             const table = wasm.__wbindgen_externrefs;
@@ -204,25 +118,6 @@ function __wbg_get_imports() {
 const GridFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_grid_free(ptr, 1));
-
-function getArrayJsValueFromWasm0(ptr, len) {
-    ptr = ptr >>> 0;
-    const mem = getDataViewMemory0();
-    const result = [];
-    for (let i = ptr; i < ptr + 4 * len; i += 4) {
-        result.push(wasm.__wbindgen_externrefs.get(mem.getUint32(i, true)));
-    }
-    wasm.__externref_drop_slice(ptr, len);
-    return result;
-}
-
-let cachedDataViewMemory0 = null;
-function getDataViewMemory0() {
-    if (cachedDataViewMemory0 === null || cachedDataViewMemory0.buffer.detached === true || (cachedDataViewMemory0.buffer.detached === undefined && cachedDataViewMemory0.buffer !== wasm.memory.buffer)) {
-        cachedDataViewMemory0 = new DataView(wasm.memory.buffer);
-    }
-    return cachedDataViewMemory0;
-}
 
 function getStringFromWasm0(ptr, len) {
     ptr = ptr >>> 0;
@@ -308,7 +203,6 @@ function __wbg_finalize_init(instance, module) {
     wasmInstance = instance;
     wasm = instance.exports;
     wasmModule = module;
-    cachedDataViewMemory0 = null;
     cachedUint8ArrayMemory0 = null;
     wasm.__wbindgen_start();
     return wasm;
