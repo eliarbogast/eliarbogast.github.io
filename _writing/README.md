@@ -13,13 +13,14 @@ The folder starts with `_` so GitHub Pages' Jekyll ignores the source (`.qmd` fi
 ├── writing/                 RENDERED output. Generated; never edit by hand (a full render wipes it)
 └── _writing/                SOURCE (this folder)
     ├── _quarto.yml          site config: theme, navbar, margin notes, drafts, freeze
-    ├── theme.scss           dark theme in the main site's palette; body = STIX Two Text (Times-like serif)
-    ├── writing.css          @font-face + figure-component styles; palette tokens --alive/--dead live in theme.scss
+    ├── theme-dark.scss      dark palette (default; the main site's colours)   theme-light.scss: light palette
+    ├── theme-common.scss    fonts + rules shared by both (body = STIX Two Text, a Times-like serif)
+    ├── writing.css          @font-face + figure-component styles; --alive/--dead tokens live in the two palette files
     ├── fonts/               self-hosted STIX Two Text (OFL), Space Grotesk, JetBrains Mono
     ├── refs.bib             one bibliography for every post
     ├── index.qmd            the listing page (auto-lists posts/)
     ├── components/          reusable figure tags, loaded on every post
-    │   ├── wasm.js          shared helpers: loadWasm(crate), onVisible(), cssVar(), showError()
+    │   ├── wasm.js          shared helpers: loadWasm(crate), onVisible(), onThemeChange(), cssVar(), showError()
     │   ├── index.js         imports each component; register new ones here
     │   ├── frame-player.js  <frame-player src="..."> plays back frames exported from Python/JAX
     │   ├── gol-box.js       <gol-box pattern="glider"> wraps the Rust crate wasm/crates/gol (blinker, glider, lwss, r-pentomino)
@@ -71,5 +72,7 @@ Figures from Python/JAX (precomputed runs) use `<frame-player>`; no Rust needed.
 
 ## Look and feel
 
-Edit `theme.scss` (colours/fonts as Sass variables, matching `../assets/css/main.css`) and `writing.css` (component styles).
+Dark is the default; the navbar toggle switches to light and remembers the choice. Edit the palettes in `theme-dark.scss` / `theme-light.scss`
+(same variable names in both), shared fonts/rules in `theme-common.scss`, and component styles in `writing.css`.
+Canvas figures read `--alive`/`--dead` and recolor on toggle (`onThemeChange` in `components/wasm.js`); use those tokens in new components.
 Swap the body font by changing `$font-family-sans-serif` and the `@font-face` rules.

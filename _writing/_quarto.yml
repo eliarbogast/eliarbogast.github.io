@@ -15,7 +15,6 @@ website:
   favicon: favicon.svg
   navbar:
     title: "Eli Arbogast"
-    background: "#0b0b09"
     left:
       - href: https://eliarbogast.com
         text: Home
@@ -28,9 +27,13 @@ bibliography: refs.bib
 
 format:
   html:
-    theme: theme.scss          # dark, matches the main site (palette from assets/css/main.css)
+    # Dark is listed first, so it is the default; Quarto adds a light/dark toggle to the navbar and remembers
+    # the choice. List the shared file first (Quarto applies Sass defaults in reverse). Palettes: theme-dark.scss / theme-light.scss; shared fonts and rules: theme-common.scss.
+    theme:
+      dark: [theme-common.scss, theme-dark.scss]
+      light: [theme-common.scss, theme-light.scss]
     css: writing.css           # @font-face + component styles
-    highlight-style: ayu-dark
+    highlight-style: ayu     # Quarto picks ayu-dark / ayu to match the active theme
     toc: true
     toc-title: "On this page"
     reference-location: margin   # footnotes in the margin, Distill-style

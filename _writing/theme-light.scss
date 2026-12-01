@@ -1,0 +1,20 @@
+/*-- scss:defaults --*/
+// LIGHT palette: warm paper tones with a deeper ember accent. Same variable names as theme-dark.scss.
+$site-bg:      #f7f4ea;
+$site-panel:   #efeadb;
+$site-ink:     #15140f;
+$site-text:    #2b2a25;
+$site-muted:   #6b685c;
+$site-accent:  #a8472f;
+$site-accent-2:#7a5a2a;
+$site-strong:  #b25a45;
+$site-teal:    #3f7466;
+$site-line:    #d9d3c1;
+
+/*-- scss:rules --*/
+:root {
+  --alive: #a8472f;
+  --dead:  #efeadb;
+  --fig-border: #d9d3c1;
+  --fig-bg: #f7f4ea;
+}
