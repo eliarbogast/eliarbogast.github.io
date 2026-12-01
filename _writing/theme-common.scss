@@ -1,18 +1,8 @@
 /*-- scss:defaults --*/
-// Dark theme matching eliarbogast.com. Colours come from the :root block in ../assets/css/main.css.
+// Everything that is the same in light and dark, expressed with the palette variables defined in
+// theme-dark.scss / theme-light.scss (listed AFTER this file in _quarto.yml: Quarto applies Sass defaults in reverse order, so the palette is set first).
 // Body text is a Times-like serif (STIX Two Text); headings/UI use the site's Space Grotesk; code uses JetBrains Mono.
 // The fonts themselves are declared with @font-face in writing.css.
-
-$site-bg:      #0b0b09;
-$site-panel:   #080a08;
-$site-ink:     #f2efe6;
-$site-text:    #d6d2c4;
-$site-muted:   #9f9c8c;
-$site-ember:   #c96a4e;
-$site-ember-b: #dc8a6c;
-$site-gold:    #c9b98a;
-$site-teal:    #86ad9a;
-$site-line:    #2a2924;
 
 $font-family-sans-serif: "STIX Two Text", "Times New Roman", Times, "Liberation Serif", serif;
 $font-family-monospace:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -25,38 +15,31 @@ $line-height-base: 1.6;
 
 $body-bg:        $site-bg;
 $body-color:     $site-text;
-$link-color:     $site-ember-b;
-$link-hover-color: $site-gold;
+$link-color:     $site-accent;
+$link-hover-color: $site-accent-2;
 $border-color:   $site-line;
-$code-color:     $site-gold;
+$code-color:     $site-accent-2;
 $code-block-bg:  $site-panel;
 $code-block-border-left: false;
-$blockquote-border-color: $site-ember;
+$blockquote-border-color: $site-strong;
 $table-color:    $site-text;
 $text-muted:     $site-muted;
 
 $navbar-bg:        $site-bg;
 $navbar-fg:        $site-text;
-$navbar-hover-color: $site-ember-b;
+$navbar-hover-color: $site-accent;
 $navbar-brand-color: $site-ink;
 $footer-bg:        $site-bg;
 $footer-fg:        $site-muted;
 
-$toc-color:        $site-ember-b;
+$toc-color:        $site-accent;
 $toc-font-size:    0.85rem;
 $callout-color-note:      $site-teal;
-$callout-color-tip:       $site-gold;
-$callout-color-important: $site-ember;
+$callout-color-tip:       $site-accent-2;
+$callout-color-important: $site-strong;
 
 /*-- scss:rules --*/
-:root {
-  // Shared by every simulator component (components/*.js read these). Keep them as hex.
-  --alive: #dc8a6c;
-  --dead:  #11110e;
-  --fig-border: #2a2924;
-  --fig-bg: #080a08;
-  --font-ui: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
+:root { --font-ui: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; }
 
 body { background: $site-bg; }
 

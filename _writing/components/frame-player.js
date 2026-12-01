@@ -7,7 +7,7 @@
 //
 // Attributes: src (required), fps (default 10), loop, autoplay (default on).
 
-import { onVisible, cssVar as css, showError } from "./wasm.js";
+import { onVisible, onThemeChange, cssVar as css, showError } from "./wasm.js";
 
 function hexToRgb(hex) {
   const h = hex.replace("#", "");
@@ -47,8 +47,12 @@ class FramePlayer extends HTMLElement {
     this.canvas.height = this.h;
     this.ctx = this.canvas.getContext("2d");
     this.image = this.ctx.createImageData(this.w, this.h);
-    this.dead = hexToRgb(css("--dead", "#11110e"));
-    this.alive = hexToRgb(css("--alive", "#dc8a6c"));
+    const readColors = () => {
+      this.dead = hexToRgb(css("--dead", "#11110e"));
+      this.alive = hexToRgb(css("--alive", "#dc8a6c"));
+    };
+    readColors();
+    onThemeChange(() => { readColors(); this.show(this.frame); });   // light/dark toggle
     this.slider.max = this.t - 1;
     this.frame = 0;
     this.playing = this.getAttribute("autoplay") !== "false";

@@ -15,7 +15,7 @@
 //
 // To make a new embed: copy this file, change the crate name passed to loadWasm(), and register the new
 // tag in components/index.js.
-import { loadWasm, onVisible, cssVar, showError } from "./wasm.js";
+import { loadWasm, onVisible, onThemeChange, cssVar, showError } from "./wasm.js";
 
 const PRESETS = {
   blinker:       { view: [9, 9],   at: [4, 3],   loop: 0 },
@@ -59,8 +59,9 @@ class GolBox extends HTMLElement {
     const canvas = this.querySelector("canvas");
     const genLabel = this.querySelector(".gen");
     const ctx = canvas.getContext("2d");
-    const ALIVE = cssVar("--alive", "#dc8a6c");
-    const DEAD = cssVar("--dead", "#11110e");
+    let ALIVE, DEAD;
+    const readColors = () => { ALIVE = cssVar("--alive", "#dc8a6c"); DEAD = cssVar("--dead", "#11110e"); };
+    readColors();
     const cell = Math.max(1, Math.floor(BOX / Math.max(vw, vh)));   // pixels per cell
     canvas.width = vw * cell;
     canvas.height = vh * cell;
@@ -97,6 +98,7 @@ class GolBox extends HTMLElement {
     canvas.addEventListener("click", () => (paused = !paused));
     this.querySelector("button").addEventListener("click", load);
     onVisible(this, (v) => (visible = v));
+    onThemeChange(() => { readColors(); if (grid) draw(); });   // light/dark toggle
     load();
 
     const tick = (now) => {

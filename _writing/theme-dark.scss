@@ -1,0 +1,22 @@
+/*-- scss:defaults --*/
+// DARK palette (the default). Matches eliarbogast.com: colours come from the :root block in ../assets/css/main.css.
+// Shared fonts/rules live in theme-common.scss; the light palette is theme-light.scss. Both define the same names.
+$site-bg:      #0b0b09;
+$site-panel:   #080a08;
+$site-ink:     #f2efe6;
+$site-text:    #d6d2c4;
+$site-muted:   #9f9c8c;
+$site-accent:  #dc8a6c;   // links, active items
+$site-accent-2:#c9b98a;   // hover, inline code
+$site-strong:  #c96a4e;   // blockquote rule, "important" callouts
+$site-teal:    #86ad9a;
+$site-line:    #2a2924;
+
+/*-- scss:rules --*/
+:root {
+  // Shared by every simulator component (components/*.js read these at load and on theme change). Keep as hex.
+  --alive: #dc8a6c;
+  --dead:  #11110e;
+  --fig-border: #2a2924;
+  --fig-bg: #080a08;
+}
