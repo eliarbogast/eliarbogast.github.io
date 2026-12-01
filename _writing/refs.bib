@@ -1,28 +1,286 @@
+% Sources for the cellular automata web explainer (eliarbogast.com/writing).
+% Import into Zotero (File > Import), then set the collection to auto-export here.
+% Zotero turns `keywords` into tags: tier1-model, tier2-backbone, tier3-applications,
+% tier4-build and history map to the ranked list in the project's ca-explainer-plan.md.
+% Fields marked "check" in a note were not confirmed against a publisher page.
+
+% ---------------------------------------------------------------- Tier 1: models for the explainer
+
 @article{mordvintsev2020growing,
-  title   = {Growing Neural Cellular Automata},
-  author  = {Mordvintsev, Alexander and Randazzo, Ettore and Niklasson, Eyvind and Levin, Michael},
-  journal = {Distill},
-  year    = {2020},
-  doi     = {10.23915/distill.00023},
-  url     = {https://distill.pub/2020/growing-ca}
+  title    = {Growing Neural Cellular Automata},
+  author   = {Mordvintsev, Alexander and Randazzo, Ettore and Niklasson, Eyvind and Levin, Michael},
+  journal  = {Distill},
+  year     = {2020},
+  doi      = {10.23915/distill.00023},
+  url      = {https://distill.pub/2020/growing-ca},
+  keywords = {ca-explainer, tier1-model, neural-ca}
 }
+
+@misc{chan2019leniaexplorable,
+  title        = {Lenia: Complexity Explorable},
+  author       = {Chan, Bert Wang-Chak and Brockmann, Dirk},
+  howpublished = {Complexity Explorables},
+  url          = {https://chakazul.github.io/lenia-CE/lenia.html},
+  note         = {Interactive explorable; year not stated on page (check)},
+  keywords     = {ca-explainer, tier1-model, continuous-ca, interactive}
+}
+
+@misc{brockmann_complexityexplorables,
+  title        = {Complexity Explorables},
+  author       = {Brockmann, Dirk},
+  howpublished = {Website},
+  url          = {https://www.complexity-explorables.org},
+  keywords     = {ca-explainer, tier1-model, interactive}
+}
+
+@misc{rucker_walker_cellab,
+  title        = {Exploring Cellular Automata: CelLab User Guide},
+  author       = {Rucker, Rudy and Walker, John},
+  howpublished = {Fourmilab (online edition of Cellular Automata Laboratory)},
+  url          = {https://fourmilab.ch/cellab/manual/},
+  keywords     = {ca-explainer, tier1-model, history, interactive}
+}
+
+% ---------------------------------------------------------------- Tier 2: content backbone
 
 @article{chan2019lenia,
-  title   = {Lenia: Biology of Artificial Life},
-  author  = {Chan, Bert Wang-Chak},
-  journal = {Complex Systems},
-  volume  = {28},
-  number  = {3},
-  pages   = {251--286},
-  year    = {2019}
+  title    = {Lenia: Biology of Artificial Life},
+  author   = {Chan, Bert Wang-Chak},
+  journal  = {Complex Systems},
+  volume   = {28},
+  number   = {3},
+  pages    = {251--286},
+  year     = {2019},
+  doi      = {10.25088/ComplexSystems.28.3.251},
+  eprint   = {1812.05433},
+  archivePrefix = {arXiv},
+  keywords = {ca-explainer, tier2-backbone, continuous-ca}
 }
 
+@inproceedings{davis2022glaberish,
+  title     = {Glaberish: Generalizing the Continuously-Valued Lenia Framework to Arbitrary Life-Like Cellular Automata},
+  author    = {Davis, Q. Tyrell and Bongard, Josh},
+  booktitle = {Proceedings of ALIFE 2022: The 2022 Conference on Artificial Life},
+  year      = {2022},
+  eprint    = {2205.10463},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2205.10463},
+  note      = {DOI not found (check MIT Press ALIFE proceedings)},
+  keywords  = {ca-explainer, tier2-backbone, continuous-ca, meclab}
+}
+
+@article{spitznagel2026newkind,
+  title    = {A New Kind of Network? Review and Reference Implementation of Neural Cellular Automata},
+  author   = {Spitznagel, Martin and Keuper, Janis},
+  journal  = {Transactions on Machine Learning Research},
+  issn     = {2835-8856},
+  year     = {2026},
+  eprint   = {2604.24990},
+  archivePrefix = {arXiv},
+  url      = {https://www.neural-cellular-automata.org/},
+  keywords = {ca-explainer, tier2-backbone, neural-ca, review}
+}
+
+@book{wolfram2002nks,
+  title     = {A New Kind of Science},
+  author    = {Wolfram, Stephen},
+  publisher = {Wolfram Media},
+  address   = {Champaign, IL},
+  year      = {2002},
+  isbn      = {1-57955-008-8},
+  url       = {https://www.wolframscience.com/nks/},
+  keywords  = {ca-explainer, tier2-backbone, elementary-ca}
+}
+
+@incollection{mitchell1998computation,
+  title     = {Computation in Cellular Automata: A Selected Review},
+  author    = {Mitchell, Melanie},
+  booktitle = {Nonstandard Computation},
+  editor    = {Gramss, T. and Bornholdt, S. and Gross, M. and Mitchell, M. and Pellizzari, T.},
+  publisher = {VCH Verlagsgesellschaft},
+  address   = {Weinheim},
+  pages     = {95--140},
+  year      = {1998},
+  url       = {https://www.melaniemitchell.me/PapersContent/ca-review.pdf},
+  keywords  = {ca-explainer, tier2-backbone, computation}
+}
+
+@book{mitchell2009complexity,
+  title     = {Complexity: A Guided Tour},
+  author    = {Mitchell, Melanie},
+  publisher = {Oxford University Press},
+  address   = {New York},
+  year      = {2009},
+  keywords  = {ca-explainer, tier2-backbone, computation}
+}
+
+@book{lizier2013local,
+  title     = {The Local Information Dynamics of Distributed Computation in Complex Systems},
+  author    = {Lizier, Joseph T.},
+  series    = {Springer Theses},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  year      = {2013},
+  doi       = {10.1007/978-3-642-32952-4},
+  keywords  = {ca-explainer, tier2-backbone, information-theory}
+}
+
+% ---------------------------------------------------------------- Tier 3: applications
+
+@misc{hartl2025nca,
+  title    = {Neural Cellular Automata: Applications to Biology and Beyond Classical {AI}},
+  author   = {Hartl, Benedikt and Levin, Michael and Pio-Lopez, L{\'e}o},
+  year     = {2025},
+  eprint   = {2509.11131},
+  archivePrefix = {arXiv},
+  url      = {https://arxiv.org/abs/2509.11131},
+  keywords = {ca-explainer, tier3-applications, neural-ca, biology, review}
+}
+
+@misc{lemke2026applications,
+  title    = {Applications of Neural Cellular Automata: State of the Art, Challenges and Opportunities},
+  author   = {Lemke, Nick and Ihm, Niklas and Kalkhof, John and Konstantin, Mirko and Krumb, Henry J. and Lang, Daniel M. and Pajouheshagar, Ehsan and Sadafi, Ario and Kuijper, Arjan and Lekadir, Karim and Lorenzi, Marco and Marr, Carsten and Schnabel, Julia A. and Mukhopadhyay, Anirban},
+  year     = {2026},
+  eprint   = {2609.24595},
+  archivePrefix = {arXiv},
+  url      = {https://arxiv.org/abs/2609.24595},
+  keywords = {ca-explainer, tier3-applications, neural-ca, review}
+}
+
+@misc{darlow2026digital,
+  title    = {Digital Ecosystems: Interactive Multi-Agent Neural Cellular Automata},
+  author   = {Darlow, Luke},
+  year     = {2026},
+  howpublished = {Sakana AI},
+  url      = {https://pub.sakana.ai/digital-ecosystem},
+  keywords = {ca-explainer, tier3-applications, neural-ca, interactive}
+}
+
+@misc{grasso2022empowered,
+  title    = {Empowered Neural Cellular Automata},
+  author   = {Grasso, Caitlin and Bongard, Josh},
+  year     = {2022},
+  howpublished = {Genetic and Evolutionary Computation Conference (GECCO '22)},
+  eprint   = {2205.06771},
+  archivePrefix = {arXiv},
+  url      = {https://arxiv.org/abs/2205.06771},
+  note     = {GECCO DOI not found (check ACM DL)},
+  keywords = {ca-explainer, tier3-applications, neural-ca, empowerment, meclab}
+}
+
+@inproceedings{grasso2023shortterm,
+  title     = {Selection for Short-Term Empowerment Accelerates the Evolution of Homeostatic Neural Cellular Automata},
+  author    = {Grasso, Caitlin and Bongard, Josh},
+  booktitle = {Proceedings of the Genetic and Evolutionary Computation Conference (GECCO '23)},
+  editor    = {Silva, Sara and Paquete, Lu{\'i}s},
+  publisher = {ACM},
+  pages     = {147--155},
+  year      = {2023},
+  doi       = {10.1145/3583131.3590469},
+  keywords  = {ca-explainer, tier3-applications, neural-ca, empowerment, meclab}
+}
+
+% ---------------------------------------------------------------- History and ideas (outline section 6)
+
 @article{gardner1970life,
-  title   = {Mathematical Games: The fantastic combinations of John Conway's new solitaire game "life"},
-  author  = {Gardner, Martin},
-  journal = {Scientific American},
-  volume  = {223},
-  number  = {4},
-  pages   = {120--123},
-  year    = {1970}
+  title    = {Mathematical Games: The Fantastic Combinations of {John Conway's} New Solitaire Game ``Life''},
+  author   = {Gardner, Martin},
+  journal  = {Scientific American},
+  volume   = {223},
+  number   = {4},
+  pages    = {120--123},
+  year     = {1970},
+  doi      = {10.1038/scientificamerican1070-120},
+  keywords = {ca-explainer, history, game-of-life}
+}
+
+@book{vonneumann1966theory,
+  title     = {Theory of Self-Reproducing Automata},
+  author    = {von Neumann, John},
+  editor    = {Burks, Arthur W.},
+  publisher = {University of Illinois Press},
+  address   = {Urbana},
+  year      = {1966},
+  keywords  = {ca-explainer, history}
+}
+
+@article{turing1952chemical,
+  title    = {The Chemical Basis of Morphogenesis},
+  author   = {Turing, Alan M.},
+  journal  = {Philosophical Transactions of the Royal Society of London. Series B, Biological Sciences},
+  volume   = {237},
+  number   = {641},
+  pages    = {37--72},
+  year     = {1952},
+  doi      = {10.1098/rstb.1952.0012},
+  keywords = {ca-explainer, history, morphogenesis}
+}
+
+@article{varela1974autopoiesis,
+  title    = {Autopoiesis: The Organization of Living Systems, Its Characterization and a Model},
+  author   = {Varela, Francisco G. and Maturana, Humberto R. and Uribe, R.},
+  journal  = {BioSystems},
+  volume   = {5},
+  number   = {4},
+  pages    = {187--196},
+  year     = {1974},
+  doi      = {10.1016/0303-2647(74)90031-8},
+  keywords = {ca-explainer, history, autopoiesis}
+}
+
+@article{dennett1991real,
+  title    = {Real Patterns},
+  author   = {Dennett, Daniel C.},
+  journal  = {The Journal of Philosophy},
+  volume   = {88},
+  number   = {1},
+  pages    = {27--51},
+  year     = {1991},
+  doi      = {10.2307/2027085},
+  keywords = {ca-explainer, history, game-of-life}
+}
+
+% ---------------------------------------------------------------- Tier 4: building it
+
+@misc{victor2011explorable,
+  title        = {Explorable Explanations},
+  author       = {Victor, Bret},
+  year         = {2011},
+  url          = {http://worrydream.com/ExplorableExplanations/},
+  keywords     = {ca-explainer, tier4-build}
+}
+
+@misc{ciechanowski_site,
+  title        = {Bartosz Ciechanowski (interactive articles)},
+  author       = {Ciechanowski, Bartosz},
+  url          = {https://ciechanow.ski},
+  keywords     = {ca-explainer, tier4-build}
+}
+
+@misc{patel_redblobgames,
+  title        = {Red Blob Games},
+  author       = {Patel, Amit},
+  url          = {https://www.redblobgames.com},
+  keywords     = {ca-explainer, tier4-build}
+}
+
+@misc{wojtowicz_mcell,
+  title        = {{MCell}: Mirek's Cellebration},
+  author       = {W{\'o}jtowicz, Mirek},
+  url          = {https://mcell.ca},
+  keywords     = {ca-explainer, tier4-build, interactive}
+}
+
+@misc{webb_caexplorer,
+  title        = {Cellular Automata Explorer},
+  author       = {Webb, Jason},
+  url          = {https://jasonwebb.github.io/cellular-automata-explorer},
+  keywords     = {ca-explainer, tier4-build, interactive}
+}
+
+@misc{rustwasm_book,
+  title        = {The {Rust} and {WebAssembly} Book},
+  author       = {{Rust and WebAssembly Working Group}},
+  url          = {https://rustwasm.github.io/docs/book/},
+  keywords     = {ca-explainer, tier4-build}
 }

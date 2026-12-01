@@ -22,7 +22,7 @@ Placeholder, so the missing figure doesn't block writing.
 
 ## Figure snippets (copy, then delete this section)
 
-Live simulator (needs `components/pkg` built). Paste as a `{=html}` block:
+Live simulator (patterns: blinker, glider, lwss, r-pentomino; compiled WASM lives in `components/wasm/`). Paste as a `{=html}` block:
 
 ```html
 <gol-box pattern="glider"></gol-box>
