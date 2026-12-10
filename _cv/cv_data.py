@@ -10,6 +10,7 @@ Text conventions
   - Links use Markdown style: [MEClab](https://meclab.org)
   - Everything else is plain text; HTML special characters are escaped for you.
   - Order matters: entries appear in the order listed (newest first).
+  - web=False on an experience entry keeps it in the PDF but off the website.
 
 This folder starts with an underscore, so GitHub Pages (Jekyll) does not
 publish it. Only the generated index.html section and the PDF go live.
@@ -21,6 +22,10 @@ WEBSITE = "https://eliarbogast.com"
 # Shown under your name at the top of the PDF only (leave "" to omit).
 # The website shows your email in its Contact panel instead.
 PDF_CONTACT_LINE = "eliarbogast.com"
+
+# Show the "Download PDF" button in the website's CV panel. When False it is
+# left in index.html as an HTML comment.
+SHOW_PDF_BUTTON = False
 
 SKILLS = [
     ("Technical", "Python, R, MATLAB, Java, C++ · machine learning, evolutionary computation, "
@@ -62,6 +67,7 @@ EXPERIENCE = [
     ),
     dict(
         title="Wallace-Carver Fellow",
+        web=False,
         org="U.S. Department of Agriculture",
         dates="2021",
         bullets=[
@@ -80,6 +86,7 @@ EXPERIENCE = [
     ),
     dict(
         title="Research Extern",
+        web=False,
         org="Chicago Botanic Garden",
         dates="2019",
         bullets=[
@@ -89,6 +96,7 @@ EXPERIENCE = [
     ),
     dict(
         title="Borlaug-Ruan Intern",
+        web=False,
         org="World Food Prize",
         dates="2018",
         bullets=[

@@ -69,7 +69,11 @@ def site_block():
     L.append(a + '<article id="cv" class="panel body">')
     L.append(a + t + '<header class="cv-header">')
     L.append(a + t * 2 + "<h1>CV</h1>")
-    L.append(a + t * 2 + '<a class="cv-download" href="%s" download>Download PDF <span aria-hidden="true">&darr;</span></a>' % PDF_REL)
+    button = '<a class="cv-download" href="%s" download>Download PDF <span aria-hidden="true">&darr;</span></a>' % PDF_REL
+    if getattr(cv, "SHOW_PDF_BUTTON", True):
+        L.append(a + t * 2 + button)
+    else:
+        L.append(a + t * 2 + "<!-- hidden (SHOW_PDF_BUTTON = False in cv_data.py): " + button + " -->")
     L.append(a + t + "</header>")
     L.append("")
 
@@ -96,6 +100,8 @@ def site_block():
     L.append(a + t + '<section class="cv-experience">')
     L.append(a + t * 2 + '<h3 class="cv-label">Experience</h3>')
     for role in cv.EXPERIENCE:
+        if not role.get("web", True):
+            continue
         org = rich(role["org"])
         if role.get("dates"):
             org += " · " + html.escape(role["dates"])

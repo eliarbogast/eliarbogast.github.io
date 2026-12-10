@@ -34,23 +34,92 @@
 			radial-gradient(ellipse at 50% 45%, rgba(11, 11, 9, 0.15) 30%, rgba(11, 11, 9, 0.7) 100%);
 	}
 
-/* Intro */
+/* Home: dot-grid portrait (assets/js/portrait.js) above the name. No panel behind it, so the grove shows around it. */
 
-	#main > .panel.intro .roles {
-		margin: 0.5em 0 0 0;
-		padding-left: 1.25em;
+	#main > .panel.hero {
+		background: transparent;
+		padding: 2.25em 1.5em 2.75em;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
 	}
 
-		#main > .panel.intro .roles li {
-			padding-left: 0.25em;
+		.hero h1 {
+			margin: 0.6em 0 0.1em;
+			line-height: 1.15;
 		}
 
-	@media screen and (max-width: 980px) {
-
-		#main > .panel.intro .roles {
-			list-style-position: inside;
-			padding-left: 0;
+		.hero .roles-inline {
+			font-family: var(--font-mono);
+			font-size: 0.68em;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--muted);
+			margin: 0 0 0.9em;
 		}
+
+			.hero .roles-inline .dot { color: var(--ember-bright); margin: 0 0.6em; }
+			.hero .roles-inline .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+		.hero .tagline-wrap { margin: 0; font-size: 1.15em; }
+
+	.cells {
+		--size: 19em;
+		position: relative;
+		width: var(--size);
+		height: var(--size);
+		display: block;
+		text-decoration: none;
+		border-bottom: 0;
+	}
+
+		.cells canvas,
+		.cells noscript img {
+			width: 100%;
+			height: 100%;
+			display: block;
+			border-radius: 50%;
+		}
+
+		.cells noscript img { object-fit: cover; object-position: 48% 22%; }
+
+		.cells .ring {
+			position: absolute;
+			inset: -6px;
+			border-radius: 50%;
+			border: 1px solid rgba(214, 207, 182, 0.22);
+			pointer-events: none;
+			transition: border-color 0.3s ease;
+		}
+
+		.cells .cta {
+			position: absolute;
+			left: 50%;
+			bottom: -0.9em;
+			transform: translateX(-50%);
+			font-family: var(--font-mono);
+			font-size: 0.58em;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+			color: var(--muted);
+			background: var(--bg);
+			padding: 0.25em 0.8em;
+			white-space: nowrap;
+			transition: color 0.3s ease;
+		}
+
+		.cells:hover .ring,
+		.cells:focus-visible .ring { border-color: rgba(220, 138, 108, 0.6); }
+
+		.cells:hover .cta,
+		.cells:focus-visible .cta { color: var(--ember-bright); }
+
+	@media screen and (max-width: 736px) {
+
+		.cells { --size: 16em; }
+
+		.hero .roles-inline .dot { display: block; height: 0; overflow: hidden; margin: 0.35em 0 0; }
 
 	}
 
