@@ -658,7 +658,7 @@
 
 	const content = {
 		name: 'Eli Arbogast',
-		roles: ['Computer Science Student', 'Multi-instrumentalist + Producer'],
+		roles: ['Computer Science Student'],
 		tagline: 'I like making things!',
 		projects: [],
 		cvRoles: [], education: [], cvPage: '../#cv', pdf: '../cv/Eli_Arbogast_CV.pdf',
@@ -755,8 +755,6 @@
 		else if (kind === 'music') {
 			infoTitle.textContent = 'MUSIC';
 			infoBody.append(el('h2', content.music.name));
-			const role = content.roles.find(r => /music|instrument|produc/i.test(r));
-			if (role) infoBody.append(el('p', role));
 			const pp = el('p'); pp.append(link('LISTEN ON SOUNDCLOUD ↗', content.music.href)); infoBody.append(pp);
 		}
 
