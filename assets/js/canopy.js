@@ -6,6 +6,8 @@
 	thick as the number of tips it carries, so limbs swell as the tree fills in).
 	Six types (oak, birch, willow, shrub, hanging vine, reaching limb) are rooted at
 	the screen edges and keep clear of the middle where the page content sits.
+	The exception is the home portrait: a limb from each side reaches in and wraps
+	around its circle, which nothing is allowed to grow through.
 
 	- Once grown, a few faint pixel motes drift upward and, now and then, a signal
 	  runs from a root out to a leaf. After about a minute the grove fades and regrows.
@@ -44,6 +46,42 @@
 		return dx * dx + dy * dy < 1;
 	}
 
+	/* The portrait circle, in viewport px (null if it can't be found). Limbs bend around it. */
+	var ring = null;
+
+	function measureRing() {
+		var home = document.getElementById('home'), el = home && home.querySelector('.ring');
+		ring = null;
+		if (!el) return;
+		// When another panel is open, lay the home panel out in its place for a moment (nothing is painted in between).
+		var hidden = home.style.display === 'none', sy = window.pageYOffset, swapped = [];
+		if (hidden) {
+			Array.prototype.forEach.call(home.parentNode.children, function (p) {
+				swapped.push([p, p.style.display]);
+				p.style.display = p === home ? '' : 'none';
+			});
+		}
+		var b = el.getBoundingClientRect(), top = b.top + window.pageYOffset;
+		if (hidden) {
+			swapped.forEach(function (it) { it[0].style.display = it[1]; });
+			window.scrollTo(0, sy);
+		}
+		if (b.width) ring = { x: b.left + b.width / 2, y: top + b.height / 2, r: b.width / 2 };
+	}
+
+	function inRing(x, y, pad) {
+		if (!ring) return false;
+		var dx = x - ring.x, dy = y - ring.y, q = ring.r + pad;
+		return dx * dx + dy * dy < q * q;
+	}
+
+	/* True if the straight line between two points crosses the circle, i.e. one can't "see" the other. */
+	function blocked(x0, y0, x1, y1) {
+		if (!ring) return false;
+		var dx = x1 - x0, dy = y1 - y0, t = clamp(((ring.x - x0) * dx + (ring.y - y0) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+		return inRing(x0 + dx * t, y0 + dy * t, 0);
+	}
+
 	function seg(x0, y0, x1, y1, w, col) {
 		ctx.strokeStyle = rgba(col, 1);
 		ctx.lineWidth = w;
@@ -62,7 +100,8 @@
 		willow: { kind: 'ground', cw: 340, ch: 330, trunk: 100, dens: 1 / 820,  maxW: 9,   trop: [0, 0.5],   ramp: 90, R: 120, kill: 10, step: 2.8, twig: COL.leafA, bark: COL.boneDk, leaf: 0.9, stems: 1 },
 		shrub:  { kind: 'ground', cw: 260, ch: 130, trunk: 0,   dens: 1 / 450,  maxW: 4.5, trop: [0, 0],     R: 70,  kill: 7,  step: 2.4, twig: COL.moss,  bark: COL.mossDk, leaf: 0.8,  stems: 3 },
 		vine:   { kind: 'hang',   cw: 150, ch: 330, trunk: 0,   dens: 1 / 1800, maxW: 3,   trop: [0, 0.35],  ramp: 40, R: 100, kill: 9,  step: 2.6, twig: COL.leafA, bark: COL.mossDk, leaf: 0.7,  stems: 1 },
-		limb:   { kind: 'side',   cw: 420, ch: 150, trunk: 0,   dens: 1 / 900,  maxW: 8,   trop: [0, 0],     R: 110, kill: 9,  step: 2.8, twig: COL.moss,  bark: COL.boneDk, leaf: 0.8,  stems: 1 }
+		limb:   { kind: 'side',   cw: 420, ch: 150, trunk: 0,   dens: 1 / 900,  maxW: 8,   trop: [0, 0],     R: 110, kill: 9,  step: 2.8, twig: COL.moss,  bark: COL.boneDk, leaf: 0.8,  stems: 1 },
+		wrap:   { kind: 'wrap',   maxW: 8, trop: [0, 0], R: 75, kill: 8, step: 2.6, twig: COL.moss, bark: COL.boneDk, leaf: 0.8, stems: 1 }
 	};
 
 	var trees = [], leavesList = [], leafQ = [], fresh = [], thickQ = [], iter = 0;
@@ -84,6 +123,8 @@
 			trop: [T.trop[0], T.trop[1]], ramp: T.ramp || 0, maxW: T.maxW * S, twig: T.twig, bark: T.bark, done: false, stamp: 0,
 			edge: dim(T.bark, T.outline || 0.42), core: lerpC(T.bark, COL.bone, 0.3)
 		};
+		tr.gap = 5 * S + tr.maxW / 2;   // clearance kept between the circle and a limb's centre line
+		if (T.kind === 'wrap') return aimAtRing(tr, a);
 		var rx = T.cw * S * 0.7, ry = T.ch * S * 0.7, cx, cy, roots = [];
 		if (T.kind === 'ground') {
 			cx = a.x + rnd(-0.12, 0.12) * rx * 2; cy = H - T.trunk * S * 1.2 - ry;
@@ -102,6 +143,7 @@
 			if (Math.pow(Math.abs(u), 1.4) + Math.pow(Math.abs(v), 1.4) > 1) continue;
 			var x = cx + u * rx * (T.kind === 'ground' ? 0.65 + 0.35 * (v + 1) / 2 : 1), y = cy + v * ry;
 			if (x < -8 || x > W + 8 || y < -8 || y > H + 4) continue;
+			if (inRing(x, y, tr.gap)) continue;
 			if (inCenter(x, y, 1) && Math.random() < 0.92) continue;
 			tr.att.push({ x: x, y: y, dead: false });
 		}
@@ -110,10 +152,44 @@
 			var dx = cx - r[0], dy = cy - r[1], L = Math.sqrt(dx * dx + dy * dy), g = Math.floor(L / (26 * S));
 			for (var i = 1; i <= g; i++) {
 				var t = i / (g + 1), gx = r[0] + dx * t + rnd(-5, 5) * S, gy = r[1] + dy * t + rnd(-5, 5) * S;
-				if (!inCenter(gx, gy, 1)) tr.att.push({ x: gx, y: gy, dead: false });
+				if (!inCenter(gx, gy, 1) && !inRing(gx, gy, tr.gap)) tr.att.push({ x: gx, y: gy, dead: false });
 			}
 			addNode(tr, r[0], r[1], null);
 		});
+		return tr;
+	}
+
+	/* A limb that reaches in from one side of the screen and wraps around the portrait. Its light is a
+	   trail from the edge to the circle, then a band hugging the circle from angle a.from to a.to
+	   (radians away from the limb's own side, positive going up and over the top). */
+	function aimAtRing(tr, a) {
+		var r0 = ring.r + tr.gap, band = 46 * S, i, n, t, ang, d,
+			at = function (ang, d) { return [ring.x + a.side * Math.cos(ang) * d, ring.y - Math.sin(ang) * d]; },
+			light = function (x, y) {
+				if (x > -8 && x < W + 8 && y > -8 && y < H + 4 && !inRing(x, y, tr.gap)) tr.att.push({ x: x, y: y, dead: false });
+			};
+		var x0 = a.side < 0 ? -2 : W + 2, y0 = clamp(ring.y + a.dy * ring.r, 0.06 * H, 0.94 * H), end = at(a.meet, r0 + 6 * S),
+			dx = end[0] - x0, dy = end[1] - y0, L = Math.sqrt(dx * dx + dy * dy), bow = rnd(-0.1, 0.1) * L;
+		n = Math.ceil(L / (24 * S));
+		for (i = 1; i <= n; i++) {
+			t = i / n;
+			light(x0 + dx * t + rnd(-6, 6) * S, y0 + dy * t + Math.sin(Math.PI * t) * bow + rnd(-6, 6) * S);
+			if (Math.random() < 0.8) light(x0 + dx * t + rnd(-30, 30) * S, y0 + dy * t + Math.sin(Math.PI * t) * bow + rnd(-60, 60) * S);
+		}
+		// An even line of light keeps the wrap unbroken; the scatter outside it, thinning outward, makes the side twigs.
+		n = Math.ceil((a.to - a.from) * r0 / (16 * S));
+		for (i = 0; i <= n; i++) {
+			ang = a.from + (a.to - a.from) * i / n;
+			t = at(ang, r0 + rnd(0, 5) * S);
+			light(t[0], t[1]);
+		}
+		for (i = 0; i < n * 3; i++) {
+			d = Math.random();
+			t = at(rnd(a.from, a.to), r0 + (8 * S + band * d * d));
+			light(t[0], t[1]);
+		}
+		tr.k = tr.maxW / Math.sqrt(Math.max(8, tr.att.length * 0.3));
+		addNode(tr, x0, y0, null);
 		return tr;
 	}
 
@@ -133,10 +209,17 @@
 				list.push([pick(), { x: (side < 0 ? fx : 1 - fx) * W }]);
 			}
 			if (Math.random() < 0.6) list.push(['shrub', { x: (side < 0 ? rnd(0.1, 0.3) : rnd(0.7, 0.9)) * W }]);
-			if (Math.random() < 0.7) list.push(['limb', { side: side, y: rnd(0.12, 0.55) * H }]);
+			if (Math.random() < (ring ? 0.3 : 0.7)) list.push(['limb', { side: side, y: rnd(0.12, 0.55) * H }]);
 		}
 		for (i = Math.max(2, Math.round(W / 480)); i > 0; i--)
 			list.push(['vine', { x: (Math.random() < 0.5 ? rnd(0.02, 0.28) : rnd(0.72, 0.98)) * W }]);
+
+		// One limb goes up and over the portrait, the other cradles its far side. Both stop short of the name underneath.
+		if (ring) {
+			side = Math.random() < 0.5 ? -1 : 1;
+			list.push(['wrap', { side: side, dy: rnd(-0.2, 0.5), meet: rnd(0, 0.3), from: rnd(-0.75, -0.5), to: rnd(2.2, 2.6) }]);
+			list.push(['wrap', { side: -side, dy: rnd(-0.1, 0.7), meet: rnd(-0.3, 0), from: rnd(-0.8, -0.6), to: rnd(0.5, 0.9) }]);
+		}
 
 		list.forEach(function (it) { trees.push(makeTree(it[0], it[1])); });
 	}
@@ -152,7 +235,7 @@
 				if (!cell) continue;
 				for (var m = 0; m < cell.length; m++) {
 					var n = cell[m], dx = a.x - n.x, dy = a.y - n.y, dd = dx * dx + dy * dy;
-					if (dd < bd) { bd = dd; best = n; }
+					if (dd < bd && !blocked(n.x, n.y, a.x, a.y)) { bd = dd; best = n; }
 				}
 			}
 			if (!best) continue;
@@ -166,7 +249,7 @@
 		var added = 0;
 		for (i = 0; i < hit.length; i++) {
 			var h = hit[i], l = Math.sqrt(h.ax * h.ax + h.ay * h.ay);
-			if (l < 0.01) continue;
+			if (l < 0.01 || h.kids > 3) continue;   // a tip pulled evenly between lights would sprout in place forever and clump
 			var f = tr.ramp ? clamp(h.d / tr.ramp, 0, 1) : 1, pdx = 0, pdy = 0;
 			if (h.p) {   // keep some of the limb's own direction, so limbs run straighter
 				pdx = h.x - h.p.x; pdy = h.y - h.p.y;
@@ -177,6 +260,14 @@
 				uy = h.ay / l * 0.65 + pdy * 0.35 + rnd(-0.1, 0.1) + tr.trop[1] * f,
 				ul = Math.sqrt(ux * ux + uy * uy) || 1;
 			var nx = h.x + ux / ul * tr.step, ny = h.y + uy / ul * tr.step;
+			if (inRing(nx, ny, tr.gap)) {   // slide along the circle instead of entering it
+				var ox = h.x - ring.x, oy = h.y - ring.y, ol = Math.sqrt(ox * ox + oy * oy) || 1,
+					turn = ux * -oy + uy * ox < 0 ? -1 : 1;
+				nx = h.x - oy / ol * turn * tr.step - ring.x; ny = h.y + ox / ol * turn * tr.step - ring.y;
+				ul = Math.sqrt(nx * nx + ny * ny) || 1;
+				ol = Math.max(ul, ring.r + tr.gap);
+				nx = ring.x + nx / ul * ol; ny = ring.y + ny / ul * ol;
+			}
 			if (nx < -20 || nx > W + 20 || ny < -20 || ny > H + 20) continue;
 			var nn = addNode(tr, nx, ny, h);
 			added++;
@@ -243,7 +334,7 @@
 		trees.forEach(function (tr) {
 			for (i = 0; i < tr.nodes.length; i++) {
 				var n = tr.nodes[i];
-				if (n.d < 12) continue;
+				if (n.d < 12 || inRing(n.x, n.y, 8 * q)) continue;   // no leaves over the portrait's edge
 				var tip = !n.kids;
 				if (tip && n.d > 30) leavesList.push({ tr: tr, n: n });
 				if (tip && Math.random() < 0.03) leafQ.push({ berry: true, x: n.x, y: n.y, r: 2.0 * q });
@@ -482,6 +573,7 @@
 			S = clamp(Math.min(W, H) / 720, 0.6, 1.4);
 			canvas.width = fxc.width = Math.round(W * DPR);
 			canvas.height = fxc.height = Math.round(H * DPR);
+			measureRing();
 		}
 
 		var resizeTimer = 0;
@@ -493,6 +585,13 @@
 				measure();
 				reset();
 			}, 200);
+		});
+
+		// Web fonts can nudge the portrait after the first measurement: start over if it moved.
+		window.addEventListener('load', function () {
+			var was = ring;
+			measureRing();
+			if (was && ring && Math.abs(was.x - ring.x) + Math.abs(was.y - ring.y) + Math.abs(was.r - ring.r) > 3) reset();
 		});
 
 		if (motion) {

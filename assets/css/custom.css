@@ -72,6 +72,8 @@
 		display: block;
 		text-decoration: none;
 		border-bottom: 0;
+		border-radius: 50%;
+		background: var(--bg);          /* the grove stays put when the page scrolls: keep its limbs behind the portrait */
 	}
 
 		.cells canvas,
@@ -275,40 +277,24 @@
 		margin-bottom: 1.5em;
 	}
 
-	/* "Pinball Mode?" button under the Projects heading, into /pinball */
+	/* "Pinball mode?": a small text link at the very bottom of the panel, into /pinball */
 	.pinball-link {
-		display: inline-block;
-		margin-top: 2.4em;              /* clears the heading's negative bottom margin */
-		padding: 0.6em 1.25em;
+		margin: 2em 0 0;
+		text-align: center;
 		font-family: var(--font-mono);
-		font-size: 0.64em;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		text-decoration: none;
-		line-height: 1.2;
-		color: var(--ink);
-		background: rgba(255, 255, 255, 0.03);
-		border: 1px solid rgba(255, 255, 255, 0.22);
-		transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+		font-size: 0.6em;
 	}
 
-		.pinball-link span {
-			display: inline-block;
-			margin-left: 0.4em;
-			color: var(--ember-bright);
-			transition: transform 0.25s ease;
+		.pinball-link a {
+			color: var(--muted);
+			text-decoration: none;
+			border-bottom: 0;
+			transition: color 0.25s ease;
 		}
 
-		.pinball-link:hover,
-		.pinball-link:focus-visible {
-			background: rgba(var(--ember-rgb), 0.12);
-			border-color: var(--ember);
-			color: #fff;
-		}
-
-			.pinball-link:hover span,
-			.pinball-link:focus-visible span {
-				transform: translateX(0.25em);
+			.pinball-link a:hover,
+			.pinball-link a:focus-visible {
+				color: var(--ember-bright);
 			}
 
 	/* Compact rows: small thumbnail on the left, text on the right. */
@@ -713,8 +699,7 @@
 		.project,
 		.project-media img,
 		.project-arrow,
-		.pinball-link,
-		.pinball-link span,
+		.pinball-link a,
 		.cv-download,
 		.bg-toggle {
 			transition: none;
